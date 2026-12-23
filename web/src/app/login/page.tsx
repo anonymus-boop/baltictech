@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
+import { DemoButton } from "@/components/DemoButton";
 import { LoginForm } from "@/components/LoginForm";
 import { auth } from "@/lib/auth";
 
@@ -21,6 +22,12 @@ export default function LoginPage() {
         <p className="mt-1 text-sm text-muted">
           US software momentum, researched for the Baltic market.
         </p>
+        {process.env.DEMO_ENABLED === "true" && (
+          <div className="mt-6">
+            <DemoButton />
+            <p className="mt-6 text-center text-xs text-muted">or sign in with your account</p>
+          </div>
+        )}
         <div className="mt-6 rounded-panel border border-line bg-surface p-5">
           <LoginForm />
         </div>

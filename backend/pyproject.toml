@@ -22,6 +22,10 @@ dependencies = [
 requires = ["uv_build>=0.14.0,<0.15.0"]
 build-backend = "uv_build"
 
+# Vercel runs the API from this FastAPI instance (one function, Fluid compute).
+[tool.vercel]
+entrypoint = "baltictech.api.main:app"
+
 [dependency-groups]
 dev = [
     "mypy>=2.5.0",
