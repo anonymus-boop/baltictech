@@ -6,6 +6,15 @@ BalticTech watches what's growing in the US tech market (GitHub momentum, Hacker
 
 > Status: **M2 dashboard and login**. A daily job tracks fast-growing new GitHub repos and detects unusual growth; a signed-in dashboard shows the market overview and trends. See the [roadmap](docs/05-roadmap.md).
 
+![Market overview: headline numbers, fastest-growing topics and languages among new US GitHub repos](docs/images/overview.jpg)
+
+<p>
+  <img src="docs/images/trends.jpg" alt="GitHub trends page: new US repos ranked by stars per day, with estimates marked est." width="72%">
+  <img src="docs/images/mobile.jpg" alt="The market overview on a phone" width="24%">
+</p>
+
+*Real data from the daily collection on 2026-12-23. Values marked "est." are estimates until a week of daily snapshots exists.*
+
 ## Why it's different from "ask an AI for startup ideas"
 
 - **Real data first.** Business counts and purchasing power come from Eurostat, momentum from our own daily GitHub snapshots, prices from the products' own pricing pages, each stored with its source.
