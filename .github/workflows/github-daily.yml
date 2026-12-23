@@ -35,3 +35,6 @@ jobs:
       - name: Collect Baltic market data (Eurostat)
         if: ${{ !cancelled() }} # still run if the GitHub step failed: the jobs are independent
         run: uv run python -m baltictech.jobs.baltic_market
+      - name: Collect US products, pricing and scores (Show HN, YC)
+        if: ${{ !cancelled() }}
+        run: uv run python -m baltictech.jobs.products_daily

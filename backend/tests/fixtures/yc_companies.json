@@ -1,0 +1,46 @@
+[
+  {
+    "slug": "mspilot",
+    "name": "MSPilot",
+    "website": "https://mspilot.io",
+    "one_liner": "Turn AI adoption into a recurring revenue line.",
+    "industry": "B2B",
+    "batch": "Fall 2025",
+    "all_locations": "San Francisco, CA, USA; Remote",
+    "team_size": 3,
+    "status": "Active"
+  },
+  {
+    "slug": "stormy",
+    "name": "Stormy",
+    "website": "https://stormy.ai",
+    "one_liner": " Stormy runs the office so your crew can run the work.",
+    "industry": "B2B",
+    "batch": "Summer 2025",
+    "all_locations": "San Francisco, CA, USA",
+    "team_size": 5,
+    "status": "Active"
+  },
+  {
+    "slug": "overstand-labs",
+    "name": "Overstand Labs",
+    "website": "https://overstandlabs.com",
+    "one_liner": "Navigate any set of data - no matter how large - in minutes.",
+    "industry": "B2B",
+    "batch": "Winter 2025",
+    "all_locations": "New York City, NY, USA",
+    "team_size": 4,
+    "status": "Active"
+  },
+  {
+    "slug": "baud",
+    "name": "Baud",
+    "website": "https://baudlabs.ai",
+    "one_liner": "AI chips purpose-built for world models and media generation",
+    "industry": "Industrials",
+    "batch": "Summer 2026",
+    "all_locations": "San Francisco, CA, USA",
+    "team_size": 4,
+    "status": "Active"
+  }
+]

@@ -107,3 +107,57 @@ class MarketStat(Base):
     # NACE depth: 0 sector (M), 2 division (M69), 3 group, 4 class (M6910); -1 whole country
     level: Mapped[int]
     dataset: Mapped[str] = mapped_column(String(40))
+
+
+class Product(Base):
+    """A US product seen on Hacker News or YC. One row per website (see collectors.products)."""
+
+    __tablename__ = "products"
+
+    id: Mapped[int] = mapped_column(BigInteger, Identity(always=True), primary_key=True)
+    key: Mapped[str] = mapped_column(String(300), unique=True)  # e.g. "stormy.ai"
+    name: Mapped[str] = mapped_column(String(200))
+    website: Mapped[str | None] = mapped_column(Text)
+    description: Mapped[str | None] = mapped_column(Text)
+    first_seen_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+    # Pricing, from the product's own pricing page. Never guessed: unknown stays NULL.
+    pricing_checked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    has_pricing_page: Mapped[bool | None]
+    price_monthly_usd: Mapped[float | None]  # cheapest paid monthly price found
+    pricing_url: Mapped[str | None] = mapped_column(Text)
+
+
+class ProductSignal(Base):
+    """Where a product was seen: a Show HN post (metric = points) or a YC listing (team size)."""
+
+    __tablename__ = "product_signals"
+
+    source: Mapped[str] = mapped_column(String(20), primary_key=True)  # hackernews | yc
+    external_id: Mapped[str] = mapped_column(String(100), primary_key=True)
+    product_id: Mapped[int] = mapped_column(
+        ForeignKey("products.id", ondelete="CASCADE"), index=True
+    )
+    url: Mapped[str] = mapped_column(Text)
+    title: Mapped[str] = mapped_column(Text)
+    metric: Mapped[int]
+    detail: Mapped[str | None] = mapped_column(String(50))  # YC batch, e.g. "Winter 2026"
+    observed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class OpportunityScore(Base):
+    """Daily, explainable score per product. Baltic gap (20 points) is added in M5."""
+
+    __tablename__ = "opportunity_scores"
+
+    product_id: Mapped[int] = mapped_column(
+        ForeignKey("products.id", ondelete="CASCADE"), primary_key=True
+    )
+    scored_on: Mapped[date] = mapped_column(Date, primary_key=True, index=True)
+    momentum: Mapped[int]
+    commercial: Mapped[int]
+    localization_need: Mapped[int]
+    total: Mapped[int]
+    reasons: Mapped[list[str]] = mapped_column(JSONB)
+    scoring_version: Mapped[int]
