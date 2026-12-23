@@ -91,3 +91,19 @@ class JobRun(Base):
     items: Mapped[int] = mapped_column(server_default="0")
     error: Mapped[str | None] = mapped_column(Text)
     meta: Mapped[dict[str, Any]] = mapped_column(JSONB, server_default="{}")
+
+
+class MarketStat(Base):
+    """Official statistics for one Baltic country (Eurostat), e.g. enterprises per activity."""
+
+    __tablename__ = "market_stats"
+
+    country: Mapped[str] = mapped_column(String(2), primary_key=True)  # LV, LT, EE
+    indicator: Mapped[str] = mapped_column(String(40), primary_key=True)
+    code: Mapped[str] = mapped_column(String(20), primary_key=True)  # NACE code, or TOTAL
+    year: Mapped[int] = mapped_column(primary_key=True)
+    value: Mapped[float]
+    label: Mapped[str] = mapped_column(Text)
+    # NACE depth: 0 sector (M), 2 division (M69), 3 group, 4 class (M6910); -1 whole country
+    level: Mapped[int]
+    dataset: Mapped[str] = mapped_column(String(40))

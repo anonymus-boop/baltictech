@@ -42,7 +42,7 @@ Each milestone ends with something that **runs, is tested, and is merged through
 ## M4 · Baltic market data (~1–2 weeks)
 - Eurostat collector: enterprise counts per sector, GDP per capita PPS for LV/LT/EE
 - Check and import LV / EE / LT register open data
-- `competitors` + manual "add competitor" in the UI
+- ~~`competitors` + manual "add competitor" in the UI~~ moved to M5, where research reports use them (the Latvian register has no activity codes, so competitor checks are by name)
 
 **Done when:** for a given sector, the app shows how many target businesses exist in each Baltic country, from real data.
 
