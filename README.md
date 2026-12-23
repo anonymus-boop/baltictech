@@ -4,7 +4,7 @@
 
 BalticTech watches what's growing in the US tech market (GitHub momentum, Hacker News launches, new YC startups), researches the products behind it, and checks whether a localized version could work in **Latvia** (primary), **Lithuania** and **Estonia**: real competition, real business counts, EUR pricing, and a practical sales plan in the local language.
 
-> Status: **design phase**. No application code yet. See the [roadmap](docs/05-roadmap.md).
+> Status: **M0 foundations**. Backend + frontend skeletons, CI, database and health check. See the [roadmap](docs/05-roadmap.md).
 
 ## Why it's different from "ask an AI for startup ideas"
 
@@ -21,6 +21,31 @@ BalticTech watches what's growing in the US tech market (GitHub momentum, Hacker
 4. [Costs and limitations](docs/04-costs-and-limits.md): running costs, technical and business limits
 5. [Roadmap](docs/05-roadmap.md): milestones with "done when" criteria
 
-## Planned stack
+## Run it locally
+
+Needs [uv](https://docs.astral.sh/uv/) and Node.js 24.15+.
+
+**Backend** (`backend/`):
+
+```bash
+cp .env.example .env          # then put your Postgres/Neon URL in DATABASE_URL
+uv sync
+uv run alembic upgrade head
+uv run uvicorn baltictech.api.main:app --reload
+# http://127.0.0.1:8000/health  ·  API docs: http://127.0.0.1:8000/docs
+```
+
+Checks: `uv run ruff check .` · `uv run mypy` · `uv run pytest`
+
+**Frontend** (`web/`):
+
+```bash
+npm install
+npm run dev                   # http://localhost:3000
+```
+
+Checks: `npm run lint` · `npm run typecheck` · `npm test`
+
+## Stack
 
 Python 3.13 · FastAPI · PostgreSQL (Neon) · SQLAlchemy + Alembic · Procrastinate · Anthropic Claude API · Next.js + TypeScript · Tailwind · Better Auth · GitHub Actions
