@@ -28,10 +28,11 @@ erDiagram
 
 | Table | Key columns | Notes |
 |---|---|---|
-| `repositories` | `github_id` (unique), `full_name`, `description`, `homepage`, `language`, `topics text[]`, `license`, `created_on_github`, `archived`, `first_seen_at` | One row per repo we track. |
-| `repo_snapshots` | PK (`repo_id`, `captured_on date`), `stars`, `forks`, `open_issues`, `contributors`, `latest_release`, `pushed_at` | One row per repo per day. The time series everything else is built on. Partition by month if it ever gets big. |
-| `repo_metrics` | PK (`repo_id`, `computed_on`), `stars_1d`, `stars_7d`, `stars_30d`, `velocity_z`, `is_anomaly` | Recomputed daily from snapshots. `velocity_z` = today's gain vs the repo's own 14-day mean and spread. |
-| `tech_trends` | PK (`topic`, `week`), `repo_count`, `star_gain`, `rank_change` | Which topics and languages are rising week over week. |
+| `repositories` | PK `github_id` (GitHub's own id, stable across renames), `node_id` (unique, for GraphQL), `full_name`, `description`, `homepage`, `language`, `topics text[]`, `license`, `created_on_github`, `archived`, `first_seen_at` | One row per repo we track. |
+| `repo_snapshots` | PK (`repo_id`, `captured_on date`), `stars`, `forks`, `open_issues`, `latest_release`, `pushed_at` | One row per repo per day. The time series everything else is built on. Partition by month if it ever gets big. |
+| `repo_metrics` | PK (`repo_id`, `computed_on`), `stars`, `stars_1d`, `stars_7d`, `stars_30d`, `stars_per_day`, `estimated`, `velocity_z`, `is_anomaly` | Recomputed daily from snapshots. `velocity_z` = today's gain vs the repo's own 14-day mean and spread. `estimated` is true while `stars_per_day` is total stars ÷ age (fewer than 7 days of snapshots). |
+
+Topic and language trends are a query over `repo_metrics` (`GET /github/trends`), not a table: the data is small, and a table would only duplicate it.
 
 ### Products and signals (M3)
 

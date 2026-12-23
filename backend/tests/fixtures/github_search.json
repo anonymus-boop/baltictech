@@ -1,0 +1,64 @@
+{
+  "total_count": 4784,
+  "incomplete_results": false,
+  "items": [
+    {
+      "id": 1497050842,
+      "node_id": "R_kgDOWTsu2g",
+      "full_name": "walidboulanouar/freefall",
+      "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+      "homepage": "freefall.run",
+      "language": "Python",
+      "topics": [
+        "ai-agent",
+        "claude",
+        "computer-use",
+        "desktop-agent",
+        "gemini",
+        "linux",
+        "llm",
+        "macos",
+        "mcp",
+        "open-source",
+        "openai",
+        "screen-agent",
+        "skydive-alternative",
+        "swift",
+        "swiftui",
+        "voice-assistant",
+        "voice-control",
+        "windows"
+      ],
+      "license": {
+        "spdx_id": "MIT"
+      },
+      "created_at": "2026-12-15T00:03:35Z",
+      "archived": false,
+      "stargazers_count": 40202
+    },
+    {
+      "id": 1481116531,
+      "node_id": "R_kgDOWEgLcw",
+      "full_name": "wrong-nebula/sculta",
+      "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
+      "homepage": null,
+      "language": "Rust",
+      "topics": [
+        "3d",
+        "3mf",
+        "ai-agents",
+        "cad",
+        "gltf",
+        "mcp",
+        "rust",
+        "step"
+      ],
+      "license": {
+        "spdx_id": "GPL-3.0"
+      },
+      "created_at": "2026-12-02T18:09:07Z",
+      "archived": false,
+      "stargazers_count": 36103
+    }
+  ]
+}

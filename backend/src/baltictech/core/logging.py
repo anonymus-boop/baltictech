@@ -7,6 +7,7 @@ def configure_logging(level: str, *, json: bool) -> None:
     """JSON logs in production (machine-readable), coloured console logs in development."""
     numeric_level = logging.getLevelNamesMapping()[level.upper()]
     logging.basicConfig(format="%(message)s", level=numeric_level)
+    logging.getLogger("httpx2").setLevel(logging.WARNING)  # one line per HTTP request is noise
 
     processors: list[structlog.typing.Processor] = [
         structlog.contextvars.merge_contextvars,

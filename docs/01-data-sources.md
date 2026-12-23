@@ -7,7 +7,7 @@ Every source below was either **tested live on 2026-12-23** (marked ✅) or is *
 | Source | What it gives us | Access | Limits / terms | Status |
 |---|---|---|---|---|
 | **GitHub REST Search API** | Repos created in a date window, sorted by stars. Our main "what's rising" feed. | Free, token via `gh` / PAT | Search: 30 req/min authenticated, 10/min anonymous. Max 1,000 results per query, so we slice by date range. General REST: 5,000 req/h. ([docs](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api)) | ✅ Query `created:>2026-11-23 stars:>200` returned 1,711 repos. |
-| **GitHub GraphQL API** | Daily snapshot of stars, forks, releases, contributors for every tracked repo, 100 repos per query. | Free, same token | Point-based limit (5,000 points/h). | ⏳ Will test in M1. |
+| **GitHub GraphQL API** | Daily snapshot of stars, forks, open issues and latest release for every tracked repo, 100 repos per query. | Free, same token | Point-based limit (5,000 points/h). | ✅ Used by the daily job since M1: 500 repos in 5 requests. |
 | **Our own daily snapshots** | Star *velocity* and anomaly detection (today's gain vs the repo's own 14-day baseline). | Built by us | Needs ~2 weeks of history before anomaly scores mean anything. | Design decision, see below. |
 | **GH Archive** | Hourly dump of all public GitHub events. Backfill for star history. | Free download (`data.gharchive.org`) | ~4–5 MB per hour compressed, so a month is ~3.5 GB. Only for one-off backfills. | ✅ File for 2026-12-20 15:00 returned 200 (4.6 MB). |
 | **Hacker News (Algolia API)** | "Show HN" launches with points, i.e. products real people reacted to. | Free, no key | Fair use, no published hard limit. | ✅ Show HN with >300 points returned real launches. |

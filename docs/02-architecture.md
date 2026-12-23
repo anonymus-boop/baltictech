@@ -54,7 +54,7 @@ Three processes, one database:
 | API | **FastAPI + Pydantic v2** | Generates an OpenAPI spec automatically, so the frontend gets typed API calls for free. Validation at the boundary is built in. |
 | Database | **PostgreSQL 17** (hosted on **Neon**, free tier) | Relational data with real relationships (products → reports → claims → sources). JSONB for flexible report content. Neon gives a free hosted DB plus database branches for tests. No Docker needed (you don't have it installed). |
 | ORM + migrations | **SQLAlchemy 2 + Alembic** | Industry standard. Every schema change is a reviewed migration file. |
-| Background jobs | **Procrastinate** (Postgres-based task queue with periodic tasks) | Uses the database we already have as the queue, so no Redis to run. Retries, scheduling and job history out of the box. Version to be confirmed in M0. |
+| Background jobs | **GitHub Actions scheduled workflows** for now; a Postgres-based queue (Procrastinate) once there's a deployed worker | There's no server until M8, and a daily job doesn't need one: Actions runs it for free on GitHub's machines. Retries happen inside the collector, and every run is recorded in `job_runs`. The AI research jobs (M5) will likely need a real queue. |
 | AI | **Anthropic Python SDK**, Claude Opus 5.5, with web search, web fetch and structured outputs | Web search lets the model find Baltic competitors in Latvian, Lithuanian and Estonian. Structured outputs force a fixed report schema we can validate. |
 | Frontend | **Next.js (App Router) + TypeScript** | Most in-demand frontend stack in job ads. Server components keep the dashboard fast. |
 | Styling | **Tailwind CSS** + our own design tokens | Fast to build. Custom tokens so it doesn't look like a template (see roadmap M2). |

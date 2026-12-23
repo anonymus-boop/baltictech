@@ -4,7 +4,7 @@
 
 BalticTech watches what's growing in the US tech market (GitHub momentum, Hacker News launches, new YC startups), researches the products behind it, and checks whether a localized version could work in **Latvia** (primary), **Lithuania** and **Estonia**: real competition, real business counts, EUR pricing, and a practical sales plan in the local language.
 
-> Status: **M0 foundations**. Backend + frontend skeletons, CI, database and health check. See the [roadmap](docs/05-roadmap.md).
+> Status: **M1 GitHub intelligence**. A daily job tracks fast-growing new GitHub repos, snapshots their stars and detects unusual growth. See the [roadmap](docs/05-roadmap.md).
 
 ## Why it's different from "ask an AI for startup ideas"
 
@@ -37,6 +37,14 @@ uv run uvicorn baltictech.api.main:app --reload
 
 Checks: `uv run ruff check .` · `uv run mypy` · `uv run pytest`
 
+Collect GitHub data once (the same command the daily workflow runs):
+
+```bash
+GITHUB_TOKEN=$(gh auth token) uv run python -m baltictech.jobs.github_daily
+```
+
+Then try `/github/trending`, `/github/anomalies` and `/github/trends?by=language` in the API docs.
+
 **Frontend** (`web/`):
 
 ```bash
@@ -48,4 +56,4 @@ Checks: `npm run lint` · `npm run typecheck` · `npm test`
 
 ## Stack
 
-Python 3.13 · FastAPI · PostgreSQL (Neon) · SQLAlchemy + Alembic · Procrastinate · Anthropic Claude API · Next.js + TypeScript · Tailwind · Better Auth · GitHub Actions
+Python 3.13 · FastAPI · PostgreSQL (Neon) · SQLAlchemy + Alembic · httpx2 · Anthropic Claude API · Next.js + TypeScript · Tailwind · Better Auth · GitHub Actions

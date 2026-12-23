@@ -13,7 +13,7 @@ Each milestone ends with something that **runs, is tested, and is merged through
 
 ## M1 · GitHub intelligence (~2 weeks)
 - GitHub collector: REST search for new fast-growing repos, GraphQL daily snapshots
-- Tables: `repositories`, `repo_snapshots`, `repo_metrics`, `tech_trends`, `job_runs`
+- Tables: `repositories`, `repo_snapshots`, `repo_metrics`, `job_runs` (topic trends are a query)
 - Star velocity + anomaly detection (z-score vs the repo's own baseline)
 - Scheduled daily job with retries
 - API endpoints: trending repos, anomalies, tech trends
