@@ -1,0 +1,30 @@
+{
+  "nbHits": 59,
+  "nbPages": 20,
+  "hits": [
+    {
+      "objectID": "50681616",
+      "title": "Show HN: I made a tiny live replica of SFO",
+      "url": "https://tinysfo.com/",
+      "points": 638,
+      "num_comments": 187,
+      "created_at_i": 1795897177
+    },
+    {
+      "objectID": "50799160",
+      "title": "Show HN: I found a dead Microsoft URL on a $3 shirt and registered it",
+      "url": "https://defyallchallenges.com/",
+      "points": 555,
+      "num_comments": 114,
+      "created_at_i": 1796670684
+    },
+    {
+      "objectID": "50927560",
+      "title": "Show HN: I'm 80 and built a wisdom playground with AI",
+      "url": "https://wisdomtable.ai/",
+      "points": 511,
+      "num_comments": 166,
+      "created_at_i": 1797462145
+    }
+  ]
+}

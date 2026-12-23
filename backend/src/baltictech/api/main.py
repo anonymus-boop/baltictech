@@ -6,7 +6,7 @@ from pydantic import BaseModel
 from sqlalchemy import Engine, text
 from sqlalchemy.exc import SQLAlchemyError
 
-from baltictech.api import baltic, github
+from baltictech.api import baltic, github, products
 from baltictech.core.config import get_settings
 from baltictech.core.logging import configure_logging
 from baltictech.db.session import get_engine
@@ -26,6 +26,7 @@ def create_app() -> FastAPI:
     app = FastAPI(title="BalticTech API", version="0.1.0")
     app.include_router(github.router)
     app.include_router(baltic.router)
+    app.include_router(products.router)
 
     @app.get("/health", responses={503: {"model": Health}})
     def health(response: Response, engine: Annotated[Engine, Depends(get_engine)]) -> Health:

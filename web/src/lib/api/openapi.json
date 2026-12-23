@@ -224,6 +224,153 @@
         "title": "PurchasingPower",
         "type": "object"
       },
+      "RankedProduct": {
+        "properties": {
+          "commercial": {
+            "title": "Commercial",
+            "type": "integer"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "hn_points": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hn Points"
+          },
+          "hn_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hn Url"
+          },
+          "localization_need": {
+            "title": "Localization Need",
+            "type": "integer"
+          },
+          "max_total": {
+            "title": "Max Total",
+            "type": "integer"
+          },
+          "momentum": {
+            "title": "Momentum",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "price_monthly_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price Monthly Usd"
+          },
+          "pricing_checked": {
+            "title": "Pricing Checked",
+            "type": "boolean"
+          },
+          "pricing_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pricing Url"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          },
+          "website": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Website"
+          },
+          "yc_batch": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Yc Batch"
+          },
+          "yc_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Yc Url"
+          }
+        },
+        "required": [
+          "name",
+          "website",
+          "description",
+          "hn_points",
+          "hn_url",
+          "yc_batch",
+          "yc_url",
+          "pricing_checked",
+          "price_monthly_usd",
+          "pricing_url",
+          "total",
+          "max_total",
+          "momentum",
+          "commercial",
+          "localization_need",
+          "reasons"
+        ],
+        "title": "RankedProduct",
+        "type": "object"
+      },
       "RepoTrend": {
         "properties": {
           "computed_on": {
@@ -768,6 +915,61 @@
           }
         },
         "summary": "Health"
+      }
+    },
+    "/products/ranking": {
+      "get": {
+        "description": "Highest opportunity score first. Every score lists the reasons behind it.",
+        "operationId": "ranking_products_ranking_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RankedProduct"
+                  },
+                  "title": "Response Ranking Products Ranking Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Ranking",
+        "tags": [
+          "products"
+        ]
       }
     }
   }
