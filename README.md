@@ -2,6 +2,8 @@
 
 **Market intelligence for building Baltic alternatives to proven US software.**
 
+**[Live demo → baltictech.vercel.app](https://baltictech.vercel.app)**: press "Try the demo", no sign-up needed.
+
 BalticTech watches what's growing in the US tech market (GitHub momentum, Hacker News launches, new YC startups), researches the products behind it, and checks whether a localized version could work in **Latvia** (primary), **Lithuania** and **Estonia**: real competition, real business counts, EUR pricing, and a practical sales plan in the local language.
 
 > Status: **M2 dashboard and login**. A daily job tracks fast-growing new GitHub repos and detects unusual growth; a signed-in dashboard shows the market overview and trends. See the [roadmap](docs/05-roadmap.md).
@@ -72,6 +74,19 @@ After changing the API, regenerate the dashboard's types (CI fails if you forget
 cd backend && uv run python -m baltictech.api.export_openapi ../web/src/lib/api/openapi.json
 cd ../web && npm run gen:api
 ```
+
+## Deployment
+
+All on free plans, €0/month:
+
+| Part | Where | How it updates |
+|---|---|---|
+| Dashboard (`web/`) | Vercel Hobby, Frankfurt | Every merge to `main`; each PR gets a preview build |
+| API (`backend/`) | Vercel Hobby, Frankfurt (`backend/main.py` entrypoint) | Same |
+| Database | Neon Postgres: branch `main` = production, branch `dev` = local development | — |
+| Daily GitHub collection | GitHub Actions, 04:17 UTC | Scheduled |
+
+Local development must never use the production database branch: the login system's signing keys are encrypted with each environment's own secret, so sharing a database between environments breaks sign-in.
 
 ## Stack
 
