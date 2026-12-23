@@ -4,12 +4,12 @@ from alembic import context
 from sqlalchemy import create_engine, pool
 
 from baltictech.core.config import get_settings
+from baltictech.db.models import Base
 
 if context.config.config_file_name is not None:
     fileConfig(context.config.config_file_name)
 
-# No ORM models yet; set this to Base.metadata in M1 so autogenerate can diff the schema.
-target_metadata = None
+target_metadata = Base.metadata
 
 
 def run_migrations_offline() -> None:
