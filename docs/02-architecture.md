@@ -58,9 +58,9 @@ Three processes, one database:
 | AI | **Anthropic Python SDK**, Claude Opus 5.5, with web search, web fetch and structured outputs | Web search lets the model find Baltic competitors in Latvian, Lithuanian and Estonian. Structured outputs force a fixed report schema we can validate. |
 | Frontend | **Next.js (App Router) + TypeScript** | Most in-demand frontend stack in job ads. Server components keep the dashboard fast. |
 | Styling | **Tailwind CSS** + our own design tokens | Fast to build. Custom tokens so it doesn't look like a template (see roadmap M2). |
-| Charts | **Recharts** | Simple, good enough for time series and bar charts. |
+| Charts | **Plain HTML/CSS bars** for now; a chart library (e.g. Recharts) once there are time series to plot | Ranked bars are a few lines of CSS, accessible (values are real text) and need no dependency. Line charts only make sense after weeks of snapshots. |
 | API types | **openapi-typescript** | Generates TS types from FastAPI's spec. If the backend changes a field, the frontend build fails instead of the UI silently breaking. |
-| Auth | **Better Auth** in Next.js, JWT plugin; FastAPI verifies tokens via JWKS | Open source, stores users in our own Postgres, supports roles. The Python API checks the same token without sharing secrets. To be confirmed in M2. |
+| Auth | **Better Auth** in Next.js, JWT plugin; FastAPI verifies tokens via JWKS | Open source, stores users in our own Postgres, supports roles. For each API call the dashboard signs a 15-minute EdDSA token; FastAPI checks it against the dashboard's public keys, so no secret is shared. Built in M2. |
 | Logging | **structlog** (JSON logs) + a `job_runs` table | Every job run is visible in the dashboard: what ran, how long, how many items, what failed. |
 | Quality | **ruff, mypy, pytest** (backend) · **ESLint, Vitest, Playwright** (frontend) · **GitHub Actions CI** | Every PR is linted, type-checked and tested. Green CI badge on the README matters to reviewers. |
 

@@ -1,6 +1,6 @@
 """Read-only GitHub intelligence endpoints. All answers use the latest day of metrics."""
 
-from datetime import date
+from datetime import date, datetime
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, Query
@@ -8,10 +8,12 @@ from pydantic import BaseModel
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from baltictech.db.models import RepoMetric, Repository
+from baltictech.core.auth import current_user
+from baltictech.db.models import JobRun, RepoMetric, Repository
 from baltictech.db.session import get_session
+from baltictech.jobs.github_daily import JOB_NAME
 
-router = APIRouter(prefix="/github", tags=["github"])
+router = APIRouter(prefix="/github", tags=["github"], dependencies=[Depends(current_user)])
 
 SessionDep = Annotated[Session, Depends(get_session)]
 Limit = Annotated[int, Query(ge=1, le=100)]
@@ -39,8 +41,51 @@ class TrendGroup(BaseModel):
     stars_per_day: float
 
 
+class LastRun(BaseModel):
+    status: str
+    started_at: datetime
+    finished_at: datetime | None
+
+
+class Overview(BaseModel):
+    tracked_repos: int
+    latest_day: date | None
+    scored_repos: int
+    estimated_repos: int  # scored from total stars / age, not yet from 7 days of snapshots
+    anomalies: int
+    last_run: LastRun | None
+
+
 def _latest_day(session: Session) -> date | None:
     return session.scalar(select(func.max(RepoMetric.computed_on)))
+
+
+@router.get("/overview")
+def overview(session: SessionDep) -> Overview:
+    """Headline numbers for the dashboard."""
+    day = _latest_day(session)
+    scored = estimated = anomalies = 0
+    if day is not None:
+        scored, estimated, anomalies = session.execute(
+            select(
+                func.count(),
+                func.count().filter(RepoMetric.estimated),
+                func.count().filter(RepoMetric.is_anomaly),
+            ).where(RepoMetric.computed_on == day)
+        ).one()
+    run = session.scalars(
+        select(JobRun).where(JobRun.job == JOB_NAME).order_by(JobRun.id.desc()).limit(1)
+    ).first()
+    return Overview(
+        tracked_repos=session.scalar(select(func.count()).select_from(Repository)) or 0,
+        latest_day=day,
+        scored_repos=scored,
+        estimated_repos=estimated,
+        anomalies=anomalies,
+        last_run=LastRun(status=run.status, started_at=run.started_at, finished_at=run.finished_at)
+        if run
+        else None,
+    )
 
 
 def _repo_trends(session: Session, *conditions: Any, order_by: Any, limit: int) -> list[RepoTrend]:

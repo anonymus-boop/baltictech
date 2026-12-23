@@ -4,7 +4,7 @@
 
 BalticTech watches what's growing in the US tech market (GitHub momentum, Hacker News launches, new YC startups), researches the products behind it, and checks whether a localized version could work in **Latvia** (primary), **Lithuania** and **Estonia**: real competition, real business counts, EUR pricing, and a practical sales plan in the local language.
 
-> Status: **M1 GitHub intelligence**. A daily job tracks fast-growing new GitHub repos, snapshots their stars and detects unusual growth. See the [roadmap](docs/05-roadmap.md).
+> Status: **M2 dashboard and login**. A daily job tracks fast-growing new GitHub repos and detects unusual growth; a signed-in dashboard shows the market overview and trends. See the [roadmap](docs/05-roadmap.md).
 
 ## Why it's different from "ask an AI for startup ideas"
 
@@ -20,6 +20,7 @@ BalticTech watches what's growing in the US tech market (GitHub momentum, Hacker
 3. [Database](docs/03-database.md): schema and relationships
 4. [Costs and limitations](docs/04-costs-and-limits.md): running costs, technical and business limits
 5. [Roadmap](docs/05-roadmap.md): milestones with "done when" criteria
+6. [Design direction](docs/06-design.md): references, tokens, contrast, UI states
 
 ## Run it locally
 
@@ -43,16 +44,25 @@ Collect GitHub data once (the same command the daily workflow runs):
 GITHUB_TOKEN=$(gh auth token) uv run python -m baltictech.jobs.github_daily
 ```
 
-Then try `/github/trending`, `/github/anomalies` and `/github/trends?by=language` in the API docs.
+The `/github/*` endpoints need a signed-in user, so look at the data through the dashboard.
 
 **Frontend** (`web/`):
 
 ```bash
+cp .env.example .env.local    # same DATABASE_URL, plus a random BETTER_AUTH_SECRET
 npm install
-npm run dev                   # http://localhost:3000
+npx auth@1.7.31 migrate --config src/lib/auth.ts --yes   # creates the login tables (once)
+npm run dev                   # http://localhost:3000, then "Create one" to sign up
 ```
 
-Checks: `npm run lint` · `npm run typecheck` · `npm test`
+New accounts get the `viewer` role. Checks: `npm run lint` · `npm run typecheck` · `npm test`
+
+After changing the API, regenerate the dashboard's types (CI fails if you forget):
+
+```bash
+cd backend && uv run python -m baltictech.api.export_openapi ../web/src/lib/api/openapi.json
+cd ../web && npm run gen:api
+```
 
 ## Stack
 

@@ -18,6 +18,7 @@ from sqlalchemy.orm import Session
 
 from baltictech.api.main import app
 from baltictech.collectors.github import GitHubClient
+from baltictech.core.auth import CurrentUser, current_user
 from baltictech.core.config import Settings
 from baltictech.db.models import RepoMetric, RepoSnapshot
 from baltictech.db.session import get_engine, get_session
@@ -100,11 +101,13 @@ def test_rerunning_the_same_day_updates_instead_of_duplicating(session: Session)
 def test_api_serves_the_latest_day(session: Session) -> None:
     run_days(session, 8)
     app.dependency_overrides[get_session] = lambda: session
+    app.dependency_overrides[current_user] = lambda: CurrentUser(id="test-user")
     try:
         with TestClient(app) as client:
             trending = client.get("/github/trending", params={"limit": 2}).json()
             languages = client.get("/github/trends", params={"by": "language"}).json()
             anomalies = client.get("/github/anomalies")
+            overview = client.get("/github/overview").json()
     finally:
         app.dependency_overrides.clear()
 
@@ -112,3 +115,5 @@ def test_api_serves_the_latest_day(session: Session) -> None:
     assert trending[0]["computed_on"] == "2099-01-08"
     assert {g["name"] for g in languages} >= {"Python", "Rust"}
     assert anomalies.status_code == 200
+    assert overview["latest_day"] == "2099-01-08"
+    assert (overview["scored_repos"], overview["estimated_repos"]) == (2, 0)
