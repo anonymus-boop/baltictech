@@ -48,7 +48,7 @@ Topic and language trends are a query over `repo_metrics` (`GET /github/trends`)
 
 | Table | Key columns | Notes |
 |---|---|---|
-| `market_stats` | PK (`country`, `nace_code`, `indicator`, `year`), `value`, `dataset` | Eurostat figures: enterprise counts per sector, GDP per capita PPS. |
+| `market_stats` | PK (`country`, `indicator`, `code`, `year`), `value`, `label`, `level`, `dataset` | Eurostat figures (built in M4): enterprises per NACE activity (`level` 0 = sector … 4 = specific activity, e.g. Q8623 dental practices) and GDP per capita in PPS (`code` = TOTAL). ~8,000 rows. |
 | `competitors` | `name`, `country` (`LV`/`LT`/`EE`/`EU`/`US`), `website`, `registry_code`, `description`, `languages text[]` | Local and regional players. |
 | `product_competitors` | PK (`product_id`, `competitor_id`), `relation` (`direct`, `partial`, `adjacent`), `found_via` (search query or register) | Stores *how* we found it, so "no competitor found" is auditable. |
 

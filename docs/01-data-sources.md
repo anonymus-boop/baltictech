@@ -26,7 +26,7 @@ Every source below was either **tested live on 2026-12-23** (marked ✅) or is *
 |---|---|---|---|
 | **Eurostat API** (dataset `sbs_ovw_act`) | Number of enterprises per country per NACE sector. This turns "who do I sell to?" into a real count. | Free JSON, no key | ✅ Latvia, NACE section M (professional services): 20,072 (2022), 19,743 (2023), 20,526 (2024). |
 | **Eurostat API** (dataset `tec00114`) | GDP per capita in PPS (EU = 100), our purchasing-power input for EUR pricing. | Free | ✅ 2025: **Latvia 70, Estonia 81, Lithuania 87**. |
-| **Latvia, Uzņēmumu reģistrs open data** (data.gov.lv) | Every registered company, updated daily, CSV/XLSX. Competitor existence checks. | Free download | ⏳ Need to check which fields (NACE?) are included and the licence. ([ur.gov.lv](https://ur.gov.lv/en/specialized-information/open-data)) |
+| **Latvia, Uzņēmumu reģistrs open data** (data.gov.lv) | Every registered company, updated daily, CSV/XLSX: registration number, name, legal form, registration/termination dates, address. Use: checking whether a named competitor exists, and address lists for door-to-door visits (M5/M6). | Free download | ✅ Checked 2026-12-23: licence **CC0**. **No activity (NACE) codes**, so it can't count firms per sector; Eurostat does that. ([ur.gov.lv](https://ur.gov.lv/en/specialized-information/open-data)) |
 | **Estonia, e-Business Register open data** | 8 datasets, XML/JSON, daily. Free since Oct 2022. | Free after accepting terms | ⏳ ([avaandmed.ariregister.rik.ee](https://avaandmed.ariregister.rik.ee/en/downloading-open-data)) |
 | **Lithuania, Registrų centras open data** | Legal entities register datasets. | Free | ⏳ Licence and field list still to check. |
 

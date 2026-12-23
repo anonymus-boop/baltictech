@@ -1,6 +1,77 @@
 {
   "components": {
     "schemas": {
+      "Activity": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "enterprises": {
+            "$ref": "#/components/schemas/CountryValues"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "level": {
+            "title": "Level",
+            "type": "integer"
+          },
+          "year": {
+            "title": "Year",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code",
+          "label",
+          "level",
+          "year",
+          "enterprises"
+        ],
+        "title": "Activity",
+        "type": "object"
+      },
+      "CountryValues": {
+        "properties": {
+          "EE": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ee"
+          },
+          "LT": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lt"
+          },
+          "LV": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lv"
+          }
+        },
+        "title": "CountryValues",
+        "type": "object"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -134,6 +205,23 @@
           "last_run"
         ],
         "title": "Overview",
+        "type": "object"
+      },
+      "PurchasingPower": {
+        "properties": {
+          "index": {
+            "$ref": "#/components/schemas/CountryValues"
+          },
+          "year": {
+            "title": "Year",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "year",
+          "index"
+        ],
+        "title": "PurchasingPower",
         "type": "object"
       },
       "RepoTrend": {
@@ -325,6 +413,113 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/baltic/activities": {
+      "get": {
+        "description": "Number of enterprises per activity, most first in Latvia.\n\nWithout `q`: the broad sectors. With `q` (English, e.g. \"dental\"): any matching activity.",
+        "operationId": "activities_baltic_activities_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 80,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Activity"
+                  },
+                  "title": "Response Activities Baltic Activities Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Activities",
+        "tags": [
+          "baltic"
+        ]
+      }
+    },
+    "/baltic/purchasing-power": {
+      "get": {
+        "description": "GDP per capita in purchasing power standards (EU = 100), latest year per country.",
+        "operationId": "purchasing_power_baltic_purchasing_power_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/PurchasingPower"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Purchasing Power Baltic Purchasing Power Get"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Purchasing Power",
+        "tags": [
+          "baltic"
+        ]
+      }
+    },
     "/github/anomalies": {
       "get": {
         "description": "Repos growing far faster than their own recent baseline. Empty until 7+ days of history.",

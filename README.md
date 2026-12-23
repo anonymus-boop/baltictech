@@ -6,7 +6,7 @@
 
 BalticTech watches what's growing in the US tech market (GitHub momentum, Hacker News launches, new YC startups), researches the products behind it, and checks whether a localized version could work in **Latvia** (primary), **Lithuania** and **Estonia**: real competition, real business counts, EUR pricing, and a practical sales plan in the local language.
 
-> Status: **M2 dashboard and login**. A daily job tracks fast-growing new GitHub repos and detects unusual growth; a signed-in dashboard shows the market overview and trends. See the [roadmap](docs/05-roadmap.md).
+> Status: **M4 Baltic market data**. Daily collection of fast-growing US GitHub repos with anomaly detection, plus official Eurostat business counts and purchasing power for Latvia, Lithuania and Estonia, in a signed-in dashboard. See the [roadmap](docs/05-roadmap.md).
 
 ![Market overview: headline numbers, fastest-growing topics and languages among new US GitHub repos](docs/images/overview.jpg)
 

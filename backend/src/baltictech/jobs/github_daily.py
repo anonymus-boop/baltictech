@@ -10,23 +10,17 @@ from dataclasses import asdict
 from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
-import structlog
-from sqlalchemy import Engine, func, select, update
-from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
 from baltictech.collectors.github import GitHubClient, RepoInfo
 from baltictech.core.config import Settings, get_settings
-from baltictech.core.logging import configure_logging
-from baltictech.db.models import Base, JobRun, RepoMetric, Repository, RepoSnapshot
-from baltictech.db.session import get_engine
+from baltictech.db.models import RepoMetric, Repository, RepoSnapshot
+from baltictech.jobs.common import run_job, upsert
 from baltictech.scoring.momentum import compute_star_metrics
 
 JOB_NAME = "github_daily"
 HISTORY_DAYS = 31  # enough for the 30-day gain
-CHUNK = 1000  # rows per INSERT, far below Postgres' 65,535 parameter limit
-
-log = structlog.get_logger()
 
 
 def run(session: Session, client: GitHubClient, settings: Settings, today: date) -> dict[str, int]:
@@ -36,7 +30,7 @@ def run(session: Session, client: GitHubClient, settings: Settings, today: date)
         min_stars=settings.github_min_stars,
         max_pages=settings.github_max_pages,
     )
-    _upsert(session, Repository, [_repo_row(repo) for repo in discovered], ["github_id"])
+    upsert(session, Repository, [_repo_row(repo) for repo in discovered], ["github_id"])
 
     node_ids = list(session.scalars(select(Repository.node_id).where(~Repository.archived)))
     stats = client.fetch_stats(node_ids)
@@ -52,7 +46,7 @@ def run(session: Session, client: GitHubClient, settings: Settings, today: date)
         }
         for s in stats
     ]
-    _upsert(session, RepoSnapshot, snapshot_rows, ["repo_id", "captured_on"])
+    upsert(session, RepoSnapshot, snapshot_rows, ["repo_id", "captured_on"])
     if stats:  # keep renames and archive status current
         session.execute(
             update(Repository),
@@ -63,7 +57,7 @@ def run(session: Session, client: GitHubClient, settings: Settings, today: date)
         )
 
     metric_rows = _compute_metrics(session, today)
-    _upsert(session, RepoMetric, metric_rows, ["repo_id", "computed_on"])
+    upsert(session, RepoMetric, metric_rows, ["repo_id", "computed_on"])
 
     return {
         "discovered": len(discovered),
@@ -115,49 +109,13 @@ def _compute_metrics(session: Session, today: date) -> list[dict[str, Any]]:
     ]
 
 
-def _upsert(
-    session: Session, model: type[Base], rows: list[dict[str, Any]], keys: list[str]
-) -> None:
-    for start in range(0, len(rows), CHUNK):
-        stmt = insert(model).values(rows[start : start + CHUNK])
-        changes = {col: stmt.excluded[col] for col in rows[0] if col not in keys}
-        session.execute(stmt.on_conflict_do_update(index_elements=keys, set_=changes))
-
-
-def _finish(engine: Engine, job_id: int, status: str, **values: Any) -> None:
-    with Session(engine) as session:
-        session.execute(
-            update(JobRun)
-            .where(JobRun.id == job_id)
-            .values(status=status, finished_at=func.now(), **values)
-        )
-        session.commit()
-
-
 def main() -> int:
     settings = get_settings()
-    configure_logging(settings.log_level, json=settings.app_env == "prod")
-    engine = get_engine()
     today = datetime.now(UTC).date()
-
-    with Session(engine) as session:
-        job = JobRun(job=JOB_NAME, status="running")
-        session.add(job)
-        session.commit()
-        job_id = job.id
-
-    try:
-        with Session(engine) as session, GitHubClient(settings.github_token) as client:
-            counts = run(session, client, settings, today)
-            session.commit()
-    except Exception as exc:
-        log.exception("job_failed", job=JOB_NAME)
-        _finish(engine, job_id, "failed", error=f"{type(exc).__name__}: {exc}"[:2000])
-        return 1
-
-    _finish(engine, job_id, "success", items=counts["snapshotted"], meta=counts)
-    log.info("job_succeeded", job=JOB_NAME, **counts)
-    return 0
+    with GitHubClient(settings.github_token) as client:
+        return run_job(
+            JOB_NAME, lambda session: run(session, client, settings, today), items_key="snapshotted"
+        )
 
 
 if __name__ == "__main__":
