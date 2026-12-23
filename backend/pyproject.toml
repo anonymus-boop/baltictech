@@ -24,7 +24,7 @@ build-backend = "uv_build"
 
 # Vercel runs the API from this FastAPI instance (one function, Fluid compute).
 [tool.vercel]
-entrypoint = "baltictech.api.main:app"
+entrypoint = "main:app"
 
 [dependency-groups]
 dev = [
