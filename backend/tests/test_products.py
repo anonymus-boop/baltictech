@@ -132,3 +132,16 @@ def test_developer_tools_and_hype_score_lower() -> None:
     assert score.momentum == 21  # capped: attention alone doesn't win
     assert score.localization_need == 5
     assert "Pricing not checked yet" in score.reasons
+
+
+def test_reason_quotes_the_whole_word() -> None:
+    score = score_product(
+        text="AI Property Management",
+        hn_points=None,
+        yc_batch_year=None,
+        current_year=2026,
+        pricing_checked=False,
+        has_pricing_page=None,
+        price_monthly_usd=None,
+    )
+    assert any("('Property')" in reason for reason in score.reasons)
