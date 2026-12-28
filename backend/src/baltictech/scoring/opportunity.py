@@ -15,13 +15,13 @@ NEEDS_LOCAL_LANGUAGE = re.compile(
     r"\b(support|customer|invoic|accounting|bookkeep|tax|payroll|hr\b|hiring|recruit|crm|sales|"
     r"booking|appointment|schedul|legal|contract|complian|voice|call|phone|receptionist|"
     r"restaurant|clinic|dental|patient|school|student|real estate|propert|insurance|email|"
-    r"marketing|chat|front desk|healthcare)",
+    r"marketing|chat|front desk|healthcare)\w*",  # \w*: quote the whole word, not the stem
     re.I,
 )
 # Developers mostly work in English, so a Latvian version adds little.
 DEVELOPER_TOOL = re.compile(
     r"\b(developer|api\b|sdk|cli\b|framework|open[- ]source|database|kubernetes|infrastructure|"
-    r"devops|compiler|gpu|code|coding)",
+    r"devops|compiler|gpu|code|coding)\w*",
     re.I,
 )
 

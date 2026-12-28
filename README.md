@@ -20,9 +20,22 @@ BalticTech watches what's growing in the US tech market (GitHub momentum, Hacker
 ## Why it's different from "ask an AI for startup ideas"
 
 - **Real data first.** Business counts and purchasing power come from Eurostat, momentum from our own daily GitHub snapshots, prices from the products' own pricing pages, each stored with its source.
-- **Every claim is labeled.** *Verified* (has a source), *Estimate* (from a stated assumption) or *Hypothesis* (AI judgment). Enforced in code, not just asked of the model.
-- **Maths is done by code.** The AI proposes assumptions. Python calculates pricing, costs and break-even, and you can edit every assumption.
-- **Sales is part of the product.** Door-to-door pitches, phone scripts and objection handling in Latvian, plus a log of real field results.
+- **Every score is explained.** Each opportunity shows the reasons behind its points, and every estimate in the UI is tagged "est.". Unknown prices stay unknown instead of being guessed.
+- **Planned (M5):** AI research reports where every claim is labeled *Verified*, *Estimate* or *Hypothesis*, and code (not the AI) calculates pricing, costs and break-even from editable assumptions.
+- **Planned (M6):** sales playbooks in Latvian: door-to-door pitches, phone scripts and objection handling.
+
+## Case study
+
+**The problem.** Software that works in the US often has no good Latvian, Lithuanian or Estonian version. Finding which products are worth localizing takes days of manual research: what is growing, what it costs, how many local businesses could buy it.
+
+**How it works.** A GitHub Actions job runs every morning. It collects fast-growing US GitHub repos, Show HN launches and new US B2B YC companies, checks product pricing pages, and loads official Eurostat business counts for the Baltics. Everything goes into PostgreSQL (Neon). A FastAPI backend serves it to a Next.js dashboard, and the two halves trust each other through short-lived signed tokens.
+
+**Three problems found and fixed:**
+1. **Sign-in broke on the live site.** Local development and production shared one database, so the login key had been encrypted with the local secret, and production couldn't read it. Fix: a separate database branch for development, and a rule that environments never share a database.
+2. **Searching "dental" returned "incidental".** The search matched text inside words. It now matches only at the start of words, with a test that would catch the old behavior.
+3. **The pricing checker was fooled.** A redirect to a login page and single-page apps that answer every URL counted as "pricing pages". It now ignores redirects to other sites and pages that never mention pricing.
+
+**What's next.** AI research reports that check for existing Baltic competitors (M5), then sales playbooks in Latvian (M6).
 
 ## Design docs
 
